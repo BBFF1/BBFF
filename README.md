@@ -60,7 +60,7 @@ The old Wix site stays intact in the Wix account; reverting DNS to the current r
 
 The donate button on `index.html` routes to a Stripe Payment Link (one-time gifts). The selected designation (Greatest Need, Gift Drive, Mental Health, Adaptive Athletics) is passed to Stripe as `client_reference_id`, and `thanks.html` is the post-payment landing page: set the link's after-payment behavior in Stripe to redirect to `https://brendenbutlerfamilyfoundation.com/thanks.html`.
 
-Live link (one-time): https://buy.stripe.com/28E5kDf6S1lXbY0dJCfEk00
+Live link (one-time): https://buy.stripe.com/28EbJ1e2OaWx0fi492fEk01
 
 Still to do:
 - Recreate or edit the link with "customer chooses price" so donors can give any amount (it currently charges a fixed $25)
