@@ -63,7 +63,7 @@ The donate button on `index.html` routes to a Stripe Payment Link (one-time gift
 Live link (one-time): https://buy.stripe.com/28EbJ1e2OaWx0fi492fEk01
 
 Still to do:
-- Recreate or edit the link with "customer chooses price" so donors can give any amount (it currently charges a fixed $25)
+- The link was fixed to allow customers to choose a custom price
 - Create a monthly recurring Payment Link and paste it into `STRIPE_LINK_MONTHLY` in `index.html`, then re-enable the Monthly toggle
 - Finish Stripe account verification (dashboard shows "review in progress")
 - Apply for nonprofit pricing: email nonprofit@stripe.com with the EIN and IRS determination letter
