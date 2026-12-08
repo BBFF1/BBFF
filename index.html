@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* ── BBFF Brand Colors — Gold, Cream & Forest Green ── */
+  /* BBFF Brand Colors: Gold, Cream & Forest Green */
   --gold: #FFDA45;
   --gold-dark: #D1A500;
   --gold-deep: #A87F00;
@@ -474,7 +474,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     <div class="story-grid">
       <div class="story-visual reveal">
         <div class="story-photo">
-          <img src="images/brenden-butler.jpg" alt="Brenden Butler — Founder of BBFF, cancer survivor and adaptive athlete">
+          <img src="images/brenden-butler.jpg" alt="Brenden Butler, Founder of BBFF, cancer survivor and adaptive athlete">
           <div class="story-photo-cap"><div class="name">Brenden Butler</div><div class="role">Founder &amp; CEO</div></div>
         </div>
         <div class="story-float"><div class="story-float-yr">2018</div><div class="story-float-txt">Year BBFF was founded to give back</div></div>
@@ -753,7 +753,7 @@ function clearAmts(){document.querySelectorAll('.amount-btn').forEach(b=>b.class
 function setFreq(b,f){freq=f;document.querySelectorAll('.freq-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');updBtn()}
 function selDesig(b){document.querySelectorAll('.desig-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}
 function updBtn(){const c=document.getElementById('customAmt').value;const a=c?parseFloat(c):selAmount;const s=freq==='monthly'?'/mo':'';const b=document.querySelector('.donate-submit');if(b)b.textContent=`Donate $${a.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}${s} \u2192`}
-const STRIPE_LINK_ONETIME='https://buy.stripe.com/28E5kDf6S1lXbY0dJCfEk00';
+const STRIPE_LINK_ONETIME='https://buy.stripe.com/28EbJ1e2OaWx0fi492fEk01';
 const STRIPE_LINK_MONTHLY='';
 function processDonation(){const link=freq==='monthly'?STRIPE_LINK_MONTHLY:STRIPE_LINK_ONETIME;if(!link)return;const d=document.querySelector('.desig-btn.selected');const slug=d?d.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'):'greatest-need';window.location.href=link+'?client_reference_id='+slug}
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.08,rootMargin:'0px 0px -32px 0px'});
