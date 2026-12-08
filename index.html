@@ -755,7 +755,7 @@ function selDesig(b){document.querySelectorAll('.desig-btn').forEach(x=>x.classL
 function updBtn(){const c=document.getElementById('customAmt').value;const a=c?parseFloat(c):selAmount;const s=freq==='monthly'?'/mo':'';const b=document.querySelector('.donate-submit');if(b)b.textContent=`Donate $${a.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}${s} \u2192`}
 const STRIPE_LINK_ONETIME='https://buy.stripe.com/28EbJ1e2OaWx0fi492fEk01';
 const STRIPE_LINK_MONTHLY='';
-function processDonation(){const link=freq==='monthly'?STRIPE_LINK_MONTHLY:STRIPE_LINK_ONETIME;if(!link)return;const d=document.querySelector('.desig-btn.selected');const slug=d?d.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'):'greatest-need';window.location.href=link+'?client_reference_id='+slug}
+function processDonation(){const link=freq==='monthly'?STRIPE_LINK_MONTHLY:STRIPE_LINK_ONETIME;if(!link)return;const d=document.querySelector('.desig-btn.selected');const slug=d?d.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'):'greatest-need';let url=link+'?client_reference_id='+slug;const cents=Math.round(parseFloat(selAmount)*100);if(cents>0)url+='&__prefilled_amount='+cents;window.location.href=url}
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.08,rootMargin:'0px 0px -32px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 const progObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){document.getElementById('progressBar').style.width='70%';progObs.unobserve(x.target)}})},{threshold:.3});
